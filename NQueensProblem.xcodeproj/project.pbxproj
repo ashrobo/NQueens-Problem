@@ -14,19 +14,11 @@
 			remoteGlobalIDString = 58DAD11B2F1B9EA900B0F65C;
 			remoteInfo = NQueensProblem;
 		};
-		58DAD1342F1B9EAB00B0F65C /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 58DAD1142F1B9EA900B0F65C /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 58DAD11B2F1B9EA900B0F65C;
-			remoteInfo = NQueensProblem;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		58DAD11C2F1B9EA900B0F65C /* NQueensProblem.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NQueensProblem.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		58DAD1292F1B9EAB00B0F65C /* NQueensProblemTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NQueensProblemTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		58DAD1332F1B9EAB00B0F65C /* NQueensProblemUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NQueensProblemUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -38,11 +30,6 @@
 		58DAD12C2F1B9EAB00B0F65C /* NQueensProblemTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = NQueensProblemTests;
-			sourceTree = "<group>";
-		};
-		58DAD1362F1B9EAB00B0F65C /* NQueensProblemUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = NQueensProblemUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -62,13 +49,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		58DAD1302F1B9EAB00B0F65C /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -77,7 +57,6 @@
 			children = (
 				58DAD11E2F1B9EA900B0F65C /* NQueensProblem */,
 				58DAD12C2F1B9EAB00B0F65C /* NQueensProblemTests */,
-				58DAD1362F1B9EAB00B0F65C /* NQueensProblemUITests */,
 				58DAD11D2F1B9EA900B0F65C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -87,7 +66,6 @@
 			children = (
 				58DAD11C2F1B9EA900B0F65C /* NQueensProblem.app */,
 				58DAD1292F1B9EAB00B0F65C /* NQueensProblemTests.xctest */,
-				58DAD1332F1B9EAB00B0F65C /* NQueensProblemUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -140,29 +118,6 @@
 			productReference = 58DAD1292F1B9EAB00B0F65C /* NQueensProblemTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		58DAD1322F1B9EAB00B0F65C /* NQueensProblemUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 58DAD1432F1B9EAB00B0F65C /* Build configuration list for PBXNativeTarget "NQueensProblemUITests" */;
-			buildPhases = (
-				58DAD12F2F1B9EAB00B0F65C /* Sources */,
-				58DAD1302F1B9EAB00B0F65C /* Frameworks */,
-				58DAD1312F1B9EAB00B0F65C /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				58DAD1352F1B9EAB00B0F65C /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				58DAD1362F1B9EAB00B0F65C /* NQueensProblemUITests */,
-			);
-			name = NQueensProblemUITests;
-			packageProductDependencies = (
-			);
-			productName = NQueensProblemUITests;
-			productReference = 58DAD1332F1B9EAB00B0F65C /* NQueensProblemUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -177,10 +132,6 @@
 						CreatedOnToolsVersion = 26.0.1;
 					};
 					58DAD1282F1B9EAB00B0F65C = {
-						CreatedOnToolsVersion = 26.0.1;
-						TestTargetID = 58DAD11B2F1B9EA900B0F65C;
-					};
-					58DAD1322F1B9EAB00B0F65C = {
 						CreatedOnToolsVersion = 26.0.1;
 						TestTargetID = 58DAD11B2F1B9EA900B0F65C;
 					};
@@ -202,7 +153,6 @@
 			targets = (
 				58DAD11B2F1B9EA900B0F65C /* NQueensProblem */,
 				58DAD1282F1B9EAB00B0F65C /* NQueensProblemTests */,
-				58DAD1322F1B9EAB00B0F65C /* NQueensProblemUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -216,13 +166,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		58DAD1272F1B9EAB00B0F65C /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		58DAD1312F1B9EAB00B0F65C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -246,13 +189,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		58DAD12F2F1B9EAB00B0F65C /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -260,11 +196,6 @@
 			isa = PBXTargetDependency;
 			target = 58DAD11B2F1B9EA900B0F65C /* NQueensProblem */;
 			targetProxy = 58DAD12A2F1B9EAB00B0F65C /* PBXContainerItemProxy */;
-		};
-		58DAD1352F1B9EAB00B0F65C /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 58DAD11B2F1B9EA900B0F65C /* NQueensProblem */;
-			targetProxy = 58DAD1342F1B9EAB00B0F65C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -403,8 +334,8 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -413,6 +344,10 @@
 				PRODUCT_BUNDLE_IDENTIFIER = nqueensproblem.NQueensProblem;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -435,8 +370,8 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -445,6 +380,10 @@
 				PRODUCT_BUNDLE_IDENTIFIER = nqueensproblem.NQueensProblem;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -498,46 +437,6 @@
 			};
 			name = Release;
 		};
-		58DAD1442F1B9EAB00B0F65C /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 8Z8KYJVXJV;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = nqueensproblem.NQueensProblemUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = NQueensProblem;
-			};
-			name = Debug;
-		};
-		58DAD1452F1B9EAB00B0F65C /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 8Z8KYJVXJV;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = nqueensproblem.NQueensProblemUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = NQueensProblem;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -564,15 +463,6 @@
 			buildConfigurations = (
 				58DAD1412F1B9EAB00B0F65C /* Debug */,
 				58DAD1422F1B9EAB00B0F65C /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		58DAD1432F1B9EAB00B0F65C /* Build configuration list for PBXNativeTarget "NQueensProblemUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				58DAD1442F1B9EAB00B0F65C /* Debug */,
-				58DAD1452F1B9EAB00B0F65C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
