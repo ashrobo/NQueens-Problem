@@ -17,7 +17,7 @@ struct ContentView: View {
 
         GeometryReader { geometry in
             let isCompact = geometry.size.height < 600
-            let boardSize = min(geometry.size.width - 32, geometry.size.height * 0.6)
+            let boardSize = max(1, min(geometry.size.width - 32, geometry.size.height * 0.6))
 
             VStack(spacing: isCompact ? 12 : 20) {
                 Text("N-Queens Puzzle")
