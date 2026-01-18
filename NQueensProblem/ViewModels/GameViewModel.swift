@@ -3,6 +3,7 @@ import SwiftUI
 @Observable
 class GameViewModel {
     private(set) var board: GameBoard
+    
     var selectedSize: Int {
         didSet {
             if selectedSize != oldValue {

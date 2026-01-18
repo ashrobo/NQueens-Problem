@@ -41,7 +41,6 @@ struct GameBoard {
     // MARK: - Conflict Detection
 
     /// Returns all squares that should be highlighted due to conflicts.
-    /// This includes only squares BETWEEN conflicting queen pairs, not the queens themselves.
     func allConflictingSquares() -> Set<Position> {
         var conflictSquares = Set<Position>()
         let queensArray = Array(queenPositions)
