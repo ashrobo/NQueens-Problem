@@ -13,6 +13,7 @@ struct GameBoard {
 
     mutating func placeQueen(at position: Position) {
         guard isValidPosition(position) else { return }
+        guard queenPositions.count < size else { return }
         queenPositions.insert(position)
     }
 
@@ -51,6 +52,8 @@ struct GameBoard {
                 let queen2 = queensArray[j]
 
                 if areInConflict(queen1, queen2) {
+                    conflictSquares.insert(queen1)
+                    conflictSquares.insert(queen2)
                     let between = squaresBetween(queen1, queen2)
                     conflictSquares.formUnion(between)
                 }

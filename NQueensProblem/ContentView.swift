@@ -13,6 +13,8 @@ struct ContentView: View {
     private let boardSizes = Array(4...12)
 
     var body: some View {
+        let isSolved = viewModel.isSolved
+
         GeometryReader { geometry in
             let isCompact = geometry.size.height < 600
             let boardSize = min(geometry.size.width - 32, geometry.size.height * 0.6)
@@ -71,7 +73,7 @@ struct ContentView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .overlay {
-            if viewModel.isSolved {
+            if isSolved {
                 WinView(
                     boardSize: viewModel.board.size,
                     onPlayAgain: {

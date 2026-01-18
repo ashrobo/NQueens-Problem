@@ -171,7 +171,7 @@ struct GameBoardTests {
 
     // MARK: - All Conflicting Squares
 
-    @Test func allConflictingSquaresExcludesQueens() {
+    @Test func allConflictingSquaresIncludesQueens() {
         var board = GameBoard(size: 4)
         let pos1 = Position(row: 0, column: 0)
         let pos2 = Position(row: 0, column: 3)
@@ -181,9 +181,9 @@ struct GameBoardTests {
 
         let conflicting = board.allConflictingSquares()
 
-        // Should include squares between but NOT the queens themselves
-        #expect(!conflicting.contains(pos1))
-        #expect(!conflicting.contains(pos2))
+        // Should include the queens themselves AND squares between them
+        #expect(conflicting.contains(pos1))
+        #expect(conflicting.contains(pos2))
         #expect(conflicting.contains(Position(row: 0, column: 1)))
         #expect(conflicting.contains(Position(row: 0, column: 2)))
     }
