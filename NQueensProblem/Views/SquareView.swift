@@ -1,7 +1,8 @@
 import SwiftUI
 
 struct SquareView: View {
-    let hasQueen: Bool
+    let hasPeice: Bool
+    let icon: String
     let isConflicting: Bool
     let isLightSquare: Bool
     let size: CGFloat
@@ -16,8 +17,8 @@ struct SquareView: View {
                     .fill(Color.red.opacity(0.4))
             }
 
-            if hasQueen {
-                Image("queen")
+            if hasPeice {
+                Image(icon)
                     .resizable()
                     .scaledToFit()
                     .padding(size * 0.1)
@@ -29,9 +30,9 @@ struct SquareView: View {
 
 #Preview {
     HStack(spacing: 0) {
-        SquareView(hasQueen: false, isConflicting: false, isLightSquare: true, size: 60)
-        SquareView(hasQueen: true, isConflicting: false, isLightSquare: false, size: 60)
-        SquareView(hasQueen: false, isConflicting: true, isLightSquare: true, size: 60)
-        SquareView(hasQueen: true, isConflicting: true, isLightSquare: false, size: 60)
+        SquareView(hasPeice: false, icon: "queen", isConflicting: false, isLightSquare: true, size: 60)
+        SquareView(hasPeice: true, icon: "queen", isConflicting: false, isLightSquare: false, size: 60)
+//        SquareView(hasPeice: false, isConflicting: true, isLightSquare: true, size: 60)
+//        SquareView(hasPeice: true, isConflicting: true, isLightSquare: false, size: 60)
     }
 }

@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var viewModel = GameViewModel()
+    @State private var viewModel = GameViewModel(piece: Knight())
 
     private let boardSizes = Array(4...12)
 
@@ -53,7 +53,8 @@ struct ContentView: View {
 
                 ChessboardView(
                     boardSize: viewModel.board.size,
-                    queenPositions: viewModel.board.queenPositions,
+                    peice: viewModel.board.piece,
+                    queenPositions: viewModel.board.piecePositions,
                     conflictingSquares: viewModel.conflictingSquares,
                     onSquareTapped: { position in
                         viewModel.toggleQueen(at: position)

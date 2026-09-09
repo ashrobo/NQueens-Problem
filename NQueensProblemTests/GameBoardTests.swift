@@ -12,40 +12,40 @@ struct GameBoardTests {
 
     @Test func boardInitializesEmpty() {
         let board = GameBoard(size: 8)
-        #expect(board.queenPositions.isEmpty)
+        #expect(board.piecePositions.isEmpty)
     }
 
     // MARK: - Queen Placement
 
     @Test func canPlaceQueenOnEmptySquare() {
         var board = GameBoard(size: 4)
-        board.placeQueen(at: Position(row: 0, column: 0))
-        #expect(board.hasQueen(at: Position(row: 0, column: 0)))
+        board.placePeice(at: Position(row: 0, column: 0))
+        #expect(board.hasPeice(at: Position(row: 0, column: 0)))
     }
 
     @Test func canRemoveQueen() {
         var board = GameBoard(size: 4)
-        board.placeQueen(at: Position(row: 0, column: 0))
-        board.removeQueen(at: Position(row: 0, column: 0))
-        #expect(!board.hasQueen(at: Position(row: 0, column: 0)))
+        board.placePeice(at: Position(row: 0, column: 0))
+        board.removePiece(at: Position(row: 0, column: 0))
+        #expect(!board.hasPeice(at: Position(row: 0, column: 0)))
     }
 
     @Test func toggleQueenPlacesOnEmptySquare() {
         var board = GameBoard(size: 4)
-        board.toggleQueen(at: Position(row: 0, column: 0))
-        #expect(board.hasQueen(at: Position(row: 0, column: 0)))
+        board.togglePiece(at: Position(row: 0, column: 0))
+        #expect(board.hasPeice(at: Position(row: 0, column: 0)))
     }
 
     @Test func toggleQueenRemovesExistingQueen() {
         var board = GameBoard(size: 4)
-        board.placeQueen(at: Position(row: 0, column: 0))
-        board.toggleQueen(at: Position(row: 0, column: 0))
-        #expect(!board.hasQueen(at: Position(row: 0, column: 0)))
+        board.placePeice(at: Position(row: 0, column: 0))
+        board.togglePiece(at: Position(row: 0, column: 0))
+        #expect(!board.hasPeice(at: Position(row: 0, column: 0)))
     }
 
     @Test func hasQueenReturnsFalseForEmptySquare() {
         let board = GameBoard(size: 4)
-        #expect(!board.hasQueen(at: Position(row: 0, column: 0)))
+        #expect(!board.hasPeice(at: Position(row: 0, column: 0)))
     }
 
     // MARK: - Conflict Detection
@@ -56,8 +56,8 @@ struct GameBoardTests {
         let pos2 = Position(row: 0, column: 3)
         #expect(board.areInConflict(pos1, pos2))
 
-        board.placeQueen(at: pos1)
-        board.placeQueen(at: pos2)
+        board.placePeice(at: pos1)
+        board.placePeice(at: pos2)
         #expect(board.hasConflicts())
     }
 
@@ -67,8 +67,8 @@ struct GameBoardTests {
         let pos2 = Position(row: 3, column: 0)
         #expect(board.areInConflict(pos1, pos2))
 
-        board.placeQueen(at: pos1)
-        board.placeQueen(at: pos2)
+        board.placePeice(at: pos1)
+        board.placePeice(at: pos2)
         #expect(board.hasConflicts())
     }
 
@@ -78,8 +78,8 @@ struct GameBoardTests {
         let pos2 = Position(row: 3, column: 3)
         #expect(board.areInConflict(pos1, pos2))
 
-        board.placeQueen(at: pos1)
-        board.placeQueen(at: pos2)
+        board.placePeice(at: pos1)
+        board.placePeice(at: pos2)
         #expect(board.hasConflicts())
     }
 
@@ -89,8 +89,8 @@ struct GameBoardTests {
         let pos2 = Position(row: 3, column: 0)
         #expect(board.areInConflict(pos1, pos2))
 
-        board.placeQueen(at: pos1)
-        board.placeQueen(at: pos2)
+        board.placePeice(at: pos1)
+        board.placePeice(at: pos2)
         #expect(board.hasConflicts())
     }
 
@@ -101,8 +101,8 @@ struct GameBoardTests {
         let pos2 = Position(row: 1, column: 3)
         #expect(!board.areInConflict(pos1, pos2))
 
-        board.placeQueen(at: pos1)
-        board.placeQueen(at: pos2)
+        board.placePeice(at: pos1)
+        board.placePeice(at: pos2)
         #expect(!board.hasConflicts())
     }
 
@@ -176,8 +176,8 @@ struct GameBoardTests {
         let pos1 = Position(row: 0, column: 0)
         let pos2 = Position(row: 0, column: 3)
 
-        board.placeQueen(at: pos1)
-        board.placeQueen(at: pos2)
+        board.placePeice(at: pos1)
+        board.placePeice(at: pos2)
 
         let conflicting = board.allConflictingSquares()
 
@@ -190,8 +190,8 @@ struct GameBoardTests {
 
     @Test func allConflictingSquaresEmptyWithNoConflicts() {
         var board = GameBoard(size: 4)
-        board.placeQueen(at: Position(row: 0, column: 1))
-        board.placeQueen(at: Position(row: 1, column: 3))
+        board.placePeice(at: Position(row: 0, column: 1))
+        board.placePeice(at: Position(row: 1, column: 3))
 
         let conflicting = board.allConflictingSquares()
 
@@ -202,27 +202,27 @@ struct GameBoardTests {
 
     @Test func notSolvedWithFewerQueensThanSize() {
         var board = GameBoard(size: 4)
-        board.placeQueen(at: Position(row: 0, column: 1))
+        board.placePeice(at: Position(row: 0, column: 1))
         #expect(!board.isSolved)
     }
 
     @Test func notSolvedWithConflicts() {
         var board = GameBoard(size: 4)
         // Place 4 queens but with conflicts (all on same diagonal)
-        board.placeQueen(at: Position(row: 0, column: 0))
-        board.placeQueen(at: Position(row: 1, column: 1))
-        board.placeQueen(at: Position(row: 2, column: 2))
-        board.placeQueen(at: Position(row: 3, column: 3))
+        board.placePeice(at: Position(row: 0, column: 0))
+        board.placePeice(at: Position(row: 1, column: 1))
+        board.placePeice(at: Position(row: 2, column: 2))
+        board.placePeice(at: Position(row: 3, column: 3))
         #expect(!board.isSolved)
     }
 
     @Test func solvedWithValidFourQueens() {
         var board = GameBoard(size: 4)
         // Known valid 4-queens solution
-        board.placeQueen(at: Position(row: 0, column: 1))
-        board.placeQueen(at: Position(row: 1, column: 3))
-        board.placeQueen(at: Position(row: 2, column: 0))
-        board.placeQueen(at: Position(row: 3, column: 2))
+        board.placePeice(at: Position(row: 0, column: 1))
+        board.placePeice(at: Position(row: 1, column: 3))
+        board.placePeice(at: Position(row: 2, column: 0))
+        board.placePeice(at: Position(row: 3, column: 2))
         #expect(board.isSolved)
     }
 
@@ -230,15 +230,15 @@ struct GameBoardTests {
 
     @Test func resetClearsBoard() {
         var board = GameBoard(size: 4)
-        board.placeQueen(at: Position(row: 0, column: 0))
-        board.placeQueen(at: Position(row: 1, column: 2))
+        board.placePeice(at: Position(row: 0, column: 0))
+        board.placePeice(at: Position(row: 1, column: 2))
         board.reset()
-        #expect(board.queenPositions.isEmpty)
+        #expect(board.piecePositions.isEmpty)
     }
 
     @Test func resetKeepsSize() {
         var board = GameBoard(size: 8)
-        board.placeQueen(at: Position(row: 0, column: 0))
+        board.placePeice(at: Position(row: 0, column: 0))
         board.reset()
         #expect(board.size == 8)
     }

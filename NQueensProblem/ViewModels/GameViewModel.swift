@@ -2,6 +2,7 @@ import SwiftUI
 
 @Observable
 class GameViewModel {
+    private(set) var piece: Piece
     private(set) var board: GameBoard
     
     var selectedSize: Int {
@@ -12,15 +13,16 @@ class GameViewModel {
         }
     }
 
-    init(size: Int = 8) {
+    init(size: Int = 8, piece: Piece) {
         self.selectedSize = size
-        self.board = GameBoard(size: size)
+        self.piece = piece
+        self.board = GameBoard(size: size, piece: piece)
     }
 
     // MARK: - Computed Properties
 
     var queensPlaced: Int {
-        board.queenPositions.count
+        board.piecePositions.count
     }
 
     var queensRemaining: Int {
@@ -38,11 +40,11 @@ class GameViewModel {
     // MARK: - Actions
 
     func changeBoardSize(to size: Int) {
-        board = GameBoard(size: size)
+        board = GameBoard(size: size, piece: piece)
     }
 
     func toggleQueen(at position: Position) {
-        board.toggleQueen(at: position)
+        board.togglePiece(at: position)
     }
 
     func resetBoard() {
@@ -50,6 +52,6 @@ class GameViewModel {
     }
 
     func hasQueen(at position: Position) -> Bool {
-        board.hasQueen(at: position)
+        board.hasPeice(at: position)
     }
 }

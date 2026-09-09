@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ChessboardView: View {
     let boardSize: Int
+    let peice: Piece
     let queenPositions: Set<Position>
     let conflictingSquares: Set<Position>
     let onSquareTapped: (Position) -> Void
@@ -20,7 +21,8 @@ struct ChessboardView: View {
                     let position = Position(row: row, column: column)
 
                     SquareView(
-                        hasQueen: queenPositions.contains(position),
+                        hasPeice: queenPositions.contains(position),
+                        icon: peice.type.icon(),
                         isConflicting: conflictingSquares.contains(position),
                         isLightSquare: (row + column) % 2 == 0,
                         size: squareSize
@@ -38,6 +40,7 @@ struct ChessboardView: View {
 #Preview {
     ChessboardView(
         boardSize: 4,
+        peice: Queen(),
         queenPositions: [Position(row: 0, column: 1), Position(row: 1, column: 3)],
         conflictingSquares: [],
         onSquareTapped: { _ in }
